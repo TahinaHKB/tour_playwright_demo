@@ -1,0 +1,25 @@
+name: Odoo Playwright Test
+
+on:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Télécharger le repo
+        uses: actions/checkout@v4
+
+      - name: Installer Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Installer Playwright
+        run: |
+          npm install playwright
+          npx playwright install chromium
+
+      - name: Lancer le test
+        run: node multi_user_test.js
