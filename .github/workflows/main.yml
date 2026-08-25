@@ -1,25 +1,34 @@
-name: Odoo Playwright Test
+name: Test workflow Automatique
 
 on:
   workflow_dispatch:
 
 jobs:
-  test:
+  run-playwright-test:
     runs-on: ubuntu-latest
+    environment: Github_email
 
     steps:
-      - name: Télécharger le repo
+      - name: Checkout only Test_workflow_Auto
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          sparse-checkout: 'Test_workflow_Auto'
+          ref: main
 
-      - name: Installer Node
+      - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 20
 
       - name: Installer Playwright
         run: |
+          cd Test_workflow_Auto
           npm install playwright
           npx playwright install chromium
 
       - name: Lancer le test
-        run: node multi_user_test.js
+        id: test
+        run: |
+          cd Test_workflow_Auto
+          node multi_user_test.js
