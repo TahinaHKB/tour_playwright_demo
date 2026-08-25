@@ -31,4 +31,4 @@ jobs:
         id: test
         run: |
           cd Test_workflow_Auto
-          node multi_user_test.js
+          node sale_demo.js
